@@ -1,61 +1,96 @@
 #include "Quete.h"
-Quete::Quete(string _nom, int _nivMin, int _recompenseOr, int _expRecu): nom(_nom), nivMin(_nivMin), recompenseOr(_recompenseOr), expRecu(_expRecu)
+#include <random>
+#include <ctime>
+Quete::Quete()
 {
-
+	nom = nom;
+	Niveau niveauQuete = getDifficulte();
+	nivMin = getNivMin(niveauQuete);
+	recompenseOr = getRecompense(niveauQuete);
+	expRecu = getExp(niveauQuete);
 }
 Quete::~Quete()
 {
 
 }
+int Quete::genererNbr(int min, int max) {
+	static std::mt19937 mt(static_cast<unsigned int>(time(nullptr)));
+	std::uniform_int_distribution<int> dist(min, max);
+	return dist(mt);
+}
 int genererNbr(int min, int max);
-int getRecompense(Niveau niveau) {
+Niveau Quete::getDifficulte() {
+	int randomPercentage = genererNbr(1, 100);
+	if (randomPercentage <= 75) {         
+		return Niveau::Facile;
+	}
+	else if (randomPercentage <= 15) {  
+		return Niveau::Moyen;
+	}
+	else {                              
+		return Niveau::Difficile;
+	}
+	
+}
+int Quete::getRecompense(Niveau niveau) {
+	int valeurRecompense=0;
 	switch (niveau) {
 	case Niveau::Facile:
-		int valeurRecompense = genererNbr(100, 1000);
-		return valeurRecompense;
+		valeurRecompense = genererNbr(100, 1000);
+		break;
 	
 	case Niveau::Moyen:
-		int valeurRecompense = genererNbr(100, 5000);
-		return valeurRecompense;
+		valeurRecompense = genererNbr(100, 5000);
+		break;
 
 
 	case Niveau::Difficile:
-		int valeurRecompense = genererNbr(5000, 35000);
-		return valeurRecompense;
+		valeurRecompense = genererNbr(5000, 35000);
+		break;
+		
 
 	}
+	return valeurRecompense;
 }
-int getNivMin(Niveau niveau) {
+int Quete::getNivMin(Niveau niveau) {
+	int nivMin=0;
 	switch (niveau) {
 	case Niveau::Facile:
-		int NivMin = genererNbr(1, 10);
-		return NivMin;
+		nivMin = genererNbr(1, 10);
+		break;
 
 	case Niveau::Moyen:
-		int NivMin = genererNbr(10,25);
-		return NivMin;
+		nivMin = genererNbr(10,25);
+		break;
 
 	case Niveau::Difficile:
-		int NivMin = genererNbr(22,99);
-		return NivMin;
+		nivMin = genererNbr(22,99);
+		break;
+		
 	}
-
+	return nivMin;
 }
 
-int getExp(Niveau niveau) {
+int Quete::getExp(Niveau niveau) {
+	int expRecuVal=0;
 	switch (niveau) {
 	case Niveau::Facile:
-		int expRecu = genererNbr(100,2000);
-		return expRecu;
+		expRecu = genererNbr(100,2000);
+		break;
 
 	case Niveau::Moyen:
-		int expRecu = genererNbr(2000,4000);
-		return expRecu;
+		expRecu = genererNbr(2000,4000);
+		break;;
 
 	case Niveau::Difficile:
-		int expRecu = genererNbr(4000,14000);
-		return expRecu;
+		expRecu = genererNbr(4000,14000);
+		break;
 	}
+	return expRecu;
+}
+inline int genererNbr(int min, int max) {
+
+	return (rand() % (max - min + 1)) + min;
 }
 std::string Quete::to_string() {
 	std::string info;

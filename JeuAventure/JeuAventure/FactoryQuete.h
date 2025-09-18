@@ -6,10 +6,6 @@ class FactoryQuete
 public:
 	static Quete* getRamdomQuete();
 
-	enum class Niveau {
-		Facile,
-		Moyen,
-		Difficile
-	};
+	int genererNbr(int min, int max);
 };
 

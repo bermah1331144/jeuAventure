@@ -16,13 +16,13 @@ protected:
 	int expRecu;
 
 public:
-	Quete(string nom, int nivMin, int recompenseOr, int expRecu);
+	Quete();
 	~Quete();
 
-	int getDifficulte();
+	Niveau getDifficulte();
 	int getNivMin(Niveau niveau);
 	int getRecompense(Niveau niveau );
-	int getExp();
+	int getExp(Niveau niveau);
 
 	int genererNbr(int min, int max);
 
