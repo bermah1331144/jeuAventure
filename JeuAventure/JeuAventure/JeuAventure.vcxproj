@@ -123,11 +123,13 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Aventurier.cpp" />
     <ClCompile Include="FactoryQuete.cpp" />
     <ClCompile Include="JeuAventure.cpp" />
     <ClCompile Include="Quete.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Aventurier.h" />
     <ClInclude Include="FactoryQuete.h" />
     <ClInclude Include="Quete.h" />
   </ItemGroup>

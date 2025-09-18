@@ -3,7 +3,7 @@
 #include <ctime>
 Quete::Quete()
 {
-	nom = nom;
+	nom = "Quete va me tuer";
 	Niveau niveauQuete = getDifficulte();
 	nivMin = getNivMin(niveauQuete);
 	recompenseOr = getRecompense(niveauQuete);
@@ -92,9 +92,15 @@ inline int genererNbr(int min, int max) {
 
 	return (rand() % (max - min + 1)) + min;
 }
+
 std::string Quete::to_string() {
 	std::string info;
-	info.append("Nom : " + nom + "\n");
+	info.append("Nom: " + nom + "\n");
+	info.append("Niveau Minimum: " + std::to_string(nivMin) + "\n");
+	info.append("Recompense (Or): " + std::to_string(recompenseOr) + "\n");
+	info.append("Experience Recue: " + std::to_string(expRecu) + "\n");
 
 	return info;
+
+	
 }

@@ -14,12 +14,14 @@ protected:
 	int nivMin;
 	int recompenseOr;
 	int expRecu;
-
+	Niveau difficulte;
 public:
 	Quete();
 	~Quete();
 
 	Niveau getDifficulte();
+
+	
 	int getNivMin(Niveau niveau);
 	int getRecompense(Niveau niveau );
 	int getExp(Niveau niveau);
